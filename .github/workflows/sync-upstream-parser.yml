@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout dev
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ env.TARGET_BRANCH }}
           fetch-depth: 0
@@ -151,7 +151,7 @@ jobs:
 
       - name: Set up Node.js
         if: steps.plan.outputs.has_reviewable == 'true' && steps.copilot_token.outputs.available == 'true'
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
 
       - name: Ask Copilot to classify parser candidates
         id: copilot_classify
